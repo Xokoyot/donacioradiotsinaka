@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dona y Apoya | Radio Tsinaka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-green-50 to-white text-gray-800">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center p-5 bg-white shadow-md sticky top-0 z-50">
+    <h1 class="text-2xl font-extrabold text-green-700">🌱 Radio Tsinaka</h1>
+    <a href="#donar" class="px-4 py-2 bg-green-600 hover:bg-green-700 transition text-white rounded-full shadow-md">Donar ahora</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center py-20 bg-gradient-to-r from-green-600 to-green-400 text-white">
+    <h2 class="text-4xl md:text-5xl font-extrabold mb-4">¡Tu apoyo hace la diferencia!</h2>
+    <p class="max-w-2xl mx-auto mb-6 text-lg">Con cada donación fortaleces la comunicación comunitaria, las lenguas originarias y los sueños de nuevas generaciones.</p>
+    <a href="#donar" class="px-8 py-4 bg-yellow-300 text-green-800 font-semibold rounded-full shadow-lg hover:scale-105 transition">Quiero donar</a>
+  </section>
+
+  <!-- Impacto -->
+  <section class="py-16 px-6 max-w-6xl mx-auto">
+    <h3 class="text-3xl font-bold text-center mb-12 text-green-700">¿En qué impacta tu donación?</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition">
+        <div class="text-5xl mb-4">📻</div>
+        <h4 class="font-bold text-xl mb-2">Más programas</h4>
+        <p>Producción de contenidos en lengua originaria y música tradicional.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition">
+        <div class="text-5xl mb-4">🎙️</div>
+        <h4 class="font-bold text-xl mb-2">Formación juvenil</h4>
+        <p>Capacitamos a jóvenes en comunicación y producción radiofónica.</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-xl transition">
+        <div class="text-5xl mb-4">🌱</div>
+        <h4 class="font-bold text-xl mb-2">Cultura viva</h4>
+        <p>Rescatamos saberes comunitarios y preservamos la identidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donar -->
+  <section id="donar" class="py-20 bg-green-50">
+    <div class="max-w-2xl mx-auto text-center">
+      <h3 class="text-3xl font-extrabold mb-6 text-green-700">Elige tu aporte</h3>
+      <p class="mb-8">Cada peso cuenta 💚 ¡gracias por apoyar!</p>
+      <div class="flex justify-center gap-4 mb-8 flex-wrap">
+        <button class="px-5 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 hover:scale-105 transition">$100</button>
+        <button class="px-5 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 hover:scale-105 transition">$200</button>
+        <button class="px-5 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 hover:scale-105 transition">$500</button>
+        <button class="px-5 py-3 bg-yellow-400 text-green-900 rounded-xl hover:scale-105 transition">Otro monto</button>
+      </div>
+      <!-- PayPal Button -->
+      <div id="paypal-button-container"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-green-50 text-center py-10">
+    <p class="text-lg">💚 Gracias por apoyar a Radio Tsinaka 💚</p>
+    <p class="mt-2 text-sm">© 2025 Radio Tsinaka. Todos los derechos reservados.</p>
+    <div class="mt-4 space-x-4">
+      <a href="#" class="hover:underline">Facebook</a>
+      <a href="#" class="hover:underline">Instagram</a>
+      <a href="#" class="hover:underline">Contacto</a>
+    </div>
+  </footer>
+
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=TU_CLIENT_ID&currency=MXN"></script>
+  <script>
+    paypal.Buttons({
+      createOrder: function(data, actions) {
+        return actions.order.create({
+          purchase_units: [{ amount: { value: '200' } }]
+        });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+          alert('¡Gracias, ' + details.payer.name.given_name + ', por tu donación!');
+        });
+      }
+    }).render('#paypal-button-container');
+  </script>
+</body>
+</html>
